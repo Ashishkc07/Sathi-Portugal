@@ -1,0 +1,6 @@
+{
+  "name": "Saathi Portugal",
+  "description": "Mobile-first civic community platform for expats, newcomers, and immigrants living in Portugal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,596 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile for Saathi Portugal members and service providers.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "minLength": 0, "maxLength": 160 },
+        "phone": { "type": "string", "minLength": 0, "maxLength": 30 },
+        "city": {
+          "type": "string",
+          "enum": ["Lisbon", "Porto", "Braga", "Faro", "Setúbal", "Coimbra", "Other"]
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "Regular Member",
+            "Verified Lawyer",
+            "Verified Driver",
+            "Local Technician/Tradesperson",
+            "Landlord/Employer"
+          ]
+        },
+        "verificationStatus": {
+          "type": "string",
+          "enum": ["unverified", "pending", "verified", "rejected"]
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["en", "pt", "ne"]
+        },
+        "isAdmin": { "type": "boolean" },
+        "isPriceContributor": { "type": "boolean" },
+        "priceContributionsCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "fullName",
+        "email",
+        "phone",
+        "city",
+        "role",
+        "verificationStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AimaChecklistProgress": {
+      "title": "AimaChecklistProgress",
+      "description": "User progress on AIMA residency document checklists.",
+      "type": "object",
+      "properties": {
+        "routeId": {
+          "type": "string",
+          "enum": ["first_permit", "renewal", "family_reunification", "cplp"]
+        },
+        "completedIds": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["routeId", "completedIds", "updatedAt"]
+    },
+    "VerificationRequest": {
+      "title": "VerificationRequest",
+      "description": "Provider verification request containing NIF or professional registration number for admin review.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "applicantName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "requestedRole": {
+          "type": "string",
+          "enum": [
+            "Verified Lawyer",
+            "Verified Driver",
+            "Local Technician/Tradesperson",
+            "Landlord/Employer"
+          ]
+        },
+        "city": {
+          "type": "string",
+          "enum": ["Lisbon", "Porto", "Braga", "Faro", "Setúbal", "Coimbra", "Other"]
+        },
+        "nifOrRegistration": { "type": "string", "minLength": 4, "maxLength": 40, "pattern": "^[a-zA-Z0-9\\-\\s/]+$" },
+        "notes": { "type": "string", "minLength": 0, "maxLength": 400 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "applicantName",
+        "requestedRole",
+        "city",
+        "nifOrRegistration",
+        "notes",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Urgent community announcements displayed on the Home dashboard.",
+      "type": "object",
+      "properties": {
+        "titleEn": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "titlePt": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "titleNe": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "bodyEn": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "bodyPt": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "bodyNe": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "city": {
+          "type": "string",
+          "enum": ["All Portugal", "Lisbon", "Porto", "Braga", "Faro", "Setúbal", "Coimbra"]
+        },
+        "urgency": { "type": "string", "enum": ["urgent", "advisory", "update"] },
+        "isArchived": { "type": "boolean" },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "publishedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "titleEn",
+        "titlePt",
+        "titleNe",
+        "bodyEn",
+        "bodyPt",
+        "bodyNe",
+        "city",
+        "urgency",
+        "authorId",
+        "publishedAt"
+      ]
+    },
+    "LawyerProfile": {
+      "title": "LawyerProfile",
+      "description": "Verified immigration lawyer directory entry with Ordem dos Advogados cédula.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "lawFirm": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "city": { "type": "string", "enum": ["Lisbon", "Porto", "Braga", "Faro", "Setúbal", "Coimbra"] },
+        "languages": { "type": "array" },
+        "consultationFee": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "cedulaNumber": { "type": "string", "minLength": 3, "maxLength": 20, "pattern": "^[a-zA-Z0-9\\-]+$" },
+        "specialties": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "isSample": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "fullName",
+        "lawFirm",
+        "city",
+        "languages",
+        "consultationFee",
+        "cedulaNumber",
+        "specialties",
+        "isSample",
+        "createdAt"
+      ]
+    },
+    "ConsultationRequest": {
+      "title": "ConsultationRequest",
+      "description": "Legal consultation booking request submitted by a member.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lawyerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lawyerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "cedulaNumber": { "type": "string", "minLength": 3, "maxLength": 20 },
+        "clientName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "whatsapp": { "type": "string", "minLength": 5, "maxLength": 30 },
+        "issueSummary": { "type": "string", "minLength": 5, "maxLength": 600 },
+        "preferredDate": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "lawyerId",
+        "lawyerName",
+        "cedulaNumber",
+        "clientName",
+        "whatsapp",
+        "issueSummary",
+        "preferredDate",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AimaRide": {
+      "title": "AimaRide",
+      "description": "Community ride-sharing trip to an AIMA center.",
+      "type": "object",
+      "properties": {
+        "departurePoint": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "destinationCenter": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "tripDate": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "departureTime": { "type": "string", "minLength": 3, "maxLength": 10 },
+        "driverId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "driverName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "driverVerified": { "type": "boolean" },
+        "vehicleModel": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "totalSeats": { "type": "number" },
+        "availableSeats": { "type": "number" },
+        "costPerSeat": { "type": "number" },
+        "isSample": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "departurePoint",
+        "destinationCenter",
+        "tripDate",
+        "departureTime",
+        "driverId",
+        "driverName",
+        "driverVerified",
+        "vehicleModel",
+        "totalSeats",
+        "availableSeats",
+        "costPerSeat",
+        "isSample",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RideBooking": {
+      "title": "RideBooking",
+      "description": "Seat reservation for an AIMA center trip.",
+      "type": "object",
+      "properties": {
+        "rideId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "passengerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "seatsReserved": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["rideId", "userId", "passengerName", "seatsReserved", "createdAt"]
+    },
+    "HousingListing": {
+      "title": "HousingListing",
+      "description": "Room or apartment listing in Portugal with contract and Junta indicators.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "neighborhood": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "city": {
+          "type": "string",
+          "enum": ["Lisbon", "Porto", "Braga", "Faro", "Setúbal", "Coimbra", "Other"]
+        },
+        "monthlyRent": { "type": "number" },
+        "roomType": {
+          "type": "string",
+          "enum": ["Private Room", "Shared Room", "Studio / T0", "1-Bedroom / T1"]
+        },
+        "photoUrl": { "type": "string", "minLength": 0, "maxLength": 200000 },
+        "billsIncluded": { "type": "boolean" },
+        "writtenContract": { "type": "boolean" },
+        "juntaAllowed": { "type": "boolean" },
+        "description": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "whatsapp": { "type": "string", "minLength": 5, "maxLength": 30 },
+        "posterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "posterName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "posterVerified": { "type": "boolean" },
+        "reportCount": { "type": "number" },
+        "isSample": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "neighborhood",
+        "city",
+        "monthlyRent",
+        "roomType",
+        "photoUrl",
+        "billsIncluded",
+        "writtenContract",
+        "juntaAllowed",
+        "description",
+        "whatsapp",
+        "posterId",
+        "posterName",
+        "posterVerified",
+        "reportCount",
+        "isSample",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "JobListing": {
+      "title": "JobListing",
+      "description": "Local job opportunity posted by community employers.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "companyName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "city": {
+          "type": "string",
+          "enum": ["Lisbon", "Porto", "Braga", "Faro", "Setúbal", "Coimbra", "Other"]
+        },
+        "payRate": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "workContract": { "type": "boolean" },
+        "languageRequirement": {
+          "type": "string",
+          "enum": ["English OK", "Portuguese Required", "Nepali / English OK"]
+        },
+        "immediateStart": { "type": "boolean" },
+        "description": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "posterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "posterName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "posterVerified": { "type": "boolean" },
+        "reportCount": { "type": "number" },
+        "isSample": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "companyName",
+        "city",
+        "payRate",
+        "workContract",
+        "languageRequirement",
+        "immediateStart",
+        "description",
+        "posterId",
+        "posterName",
+        "posterVerified",
+        "reportCount",
+        "isSample",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "JobApplication": {
+      "title": "JobApplication",
+      "description": "Applicant submission for a local job listing.",
+      "type": "object",
+      "properties": {
+        "applicantId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "jobId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "jobTitle": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "companyName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "posterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "applicantName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "whatsapp": { "type": "string", "minLength": 5, "maxLength": 30 },
+        "experienceSummary": { "type": "string", "minLength": 5, "maxLength": 600 },
+        "availability": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "status": { "type": "string", "enum": ["pending", "reviewed", "withdrawn"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "applicantId",
+        "jobId",
+        "jobTitle",
+        "companyName",
+        "posterId",
+        "applicantName",
+        "whatsapp",
+        "experienceSummary",
+        "availability",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ListingReport": {
+      "title": "ListingReport",
+      "description": "Duplicate-guarded report record against a listing.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "createdAt"]
+    },
+    "Tradesperson": {
+      "title": "Tradesperson",
+      "description": "On-demand local tradesperson or technician directory profile with transparent pricing and rating summary.",
+      "type": "object",
+      "properties": {
+        "providerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "providerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Electrician",
+            "Plumber",
+            "Movers & Van",
+            "Handyman & Painting",
+            "Appliance Repair"
+          ]
+        },
+        "citiesServed": { "type": "array" },
+        "languages": { "type": "array" },
+        "callOutFee": { "type": "number" },
+        "hourlyRate": { "type": "number" },
+        "rateLabel": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "emergencyAvailable": { "type": "boolean" },
+        "phone": { "type": "string", "minLength": 5, "maxLength": 30 },
+        "whatsapp": { "type": "string", "minLength": 5, "maxLength": 30 },
+        "bio": { "type": "string", "minLength": 0, "maxLength": 400 },
+        "verificationStatus": { "type": "string", "enum": ["pending", "verified", "rejected"] },
+        "averageRating": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "isSample": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "providerId",
+        "providerName",
+        "category",
+        "citiesServed",
+        "languages",
+        "callOutFee",
+        "hourlyRate",
+        "rateLabel",
+        "emergencyAvailable",
+        "phone",
+        "whatsapp",
+        "bio",
+        "verificationStatus",
+        "averageRating",
+        "reviewCount",
+        "isSample",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TradeReview": {
+      "title": "TradeReview",
+      "description": "Peer rating and comment submitted by a member for a tradesperson.",
+      "type": "object",
+      "properties": {
+        "tradeId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reviewerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reviewerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 3, "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "tradeId",
+        "reviewerId",
+        "reviewerName",
+        "rating",
+        "comment",
+        "createdAt"
+      ]
+    },
+    "ShoppingBasketItem": {
+      "title": "ShoppingBasketItem",
+      "description": "User's selected grocery item and quantity inside their Smart Basket Optimizer.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "quantity": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "quantity", "updatedAt"]
+    },
+    "SupermarketProduct": {
+      "title": "SupermarketProduct",
+      "description": "Portuguese supermarket grocery staple with live prices across Continente, Pingo Doce, Lidl, Aldi, and Auchan.",
+      "type": "object",
+      "properties": {
+        "namePt": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "nameEn": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "nameNe": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "brand": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "packageSize": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "unitQuantity": { "type": "number" },
+        "unitMeasure": { "type": "string", "enum": ["kg", "L", "un"] },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Rice & Grains",
+            "Dairy & Eggs",
+            "Meat & Fish",
+            "Cooking Oil & Spices",
+            "Fruits & Vegetables",
+            "Household & Hygiene"
+          ]
+        },
+        "prices": { "type": "object" },
+        "promoStores": { "type": "array" },
+        "lastUpdatedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "priceReviewStatus": { "type": "string", "enum": ["pending", "verified"] },
+        "isSample": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "namePt",
+        "nameEn",
+        "nameNe",
+        "brand",
+        "packageSize",
+        "unitQuantity",
+        "unitMeasure",
+        "category",
+        "prices",
+        "promoStores",
+        "lastUpdatedBy",
+        "isSample",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile documents containing personal contact details, city, role, and verification status."
+    },
+    "/users/{userId}/aimaChecklists/{routeId}": {
+      "schema": { "$ref": "#/entities/AimaChecklistProgress" },
+      "description": "Per-user saved progress for AIMA residency document checklists."
+    },
+    "/users/{userId}/rideBookings/{rideId}": {
+      "schema": { "$ref": "#/entities/RideBooking" },
+      "description": "Per-user index of reserved AIMA rides."
+    },
+    "/users/{userId}/shoppingBasket/{productId}": {
+      "schema": { "$ref": "#/entities/ShoppingBasketItem" },
+      "description": "Per-user saved Smart Basket items and quantities."
+    },
+    "/verificationRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/VerificationRequest" },
+      "description": "Service provider verification submissions keyed by applicant UID."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Public urgent community announcements managed by verified admins."
+    },
+    "/lawyers/{lawyerId}": {
+      "schema": { "$ref": "#/entities/LawyerProfile" },
+      "description": "Verified immigration lawyer profiles with Ordem dos Advogados registration."
+    },
+    "/consultation_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/ConsultationRequest" },
+      "description": "Private consultation booking requests from members to lawyers."
+    },
+    "/aima_rides/{rideId}": {
+      "schema": { "$ref": "#/entities/AimaRide" },
+      "description": "Upcoming community trips to AIMA centers across Portugal."
+    },
+    "/aima_rides/{rideId}/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/RideBooking" },
+      "description": "Seat bookings linked atomically to an AIMA ride."
+    },
+    "/housing_listings/{listingId}": {
+      "schema": { "$ref": "#/entities/HousingListing" },
+      "description": "Rooms and apartments marketplace across Portugal."
+    },
+    "/housing_listings/{listingId}/reports/{userId}": {
+      "schema": { "$ref": "#/entities/ListingReport" },
+      "description": "Per-user scam report markers linked atomically to housing_listings."
+    },
+    "/job_listings/{jobId}": {
+      "schema": { "$ref": "#/entities/JobListing" },
+      "description": "Local job openings across Portugal."
+    },
+    "/job_listings/{jobId}/reports/{userId}": {
+      "schema": { "$ref": "#/entities/ListingReport" },
+      "description": "Per-user report markers linked atomically to job_listings."
+    },
+    "/job_applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/JobApplication" },
+      "description": "Private job application submissions."
+    },
+    "/tradespeople/{tradeId}": {
+      "schema": { "$ref": "#/entities/Tradesperson" },
+      "description": "On-demand local tradespeople directory with transparent pricing and rating summaries."
+    },
+    "/trade_reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/TradeReview" },
+      "description": "Community peer reviews and ratings linked atomically to tradespeople."
+    },
+    "/supermarket_products/{productId}": {
+      "schema": { "$ref": "#/entities/SupermarketProduct" },
+      "description": "Crowdsourced Portuguese supermarket price comparison catalog across 5 major chains."
+    }
+  }
+}
